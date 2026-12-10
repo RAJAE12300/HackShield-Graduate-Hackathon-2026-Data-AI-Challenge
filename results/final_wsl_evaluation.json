@@ -1,0 +1,64 @@
+{
+  "dataset": "official development cases; not independent validation",
+  "source": "Team member supplied final WSL evaluation.run terminal output",
+  "environment": "WSL scene-caption",
+  "n": 4,
+  "decision_accuracy": 1,
+  "routing_accuracy": 1,
+  "review_rate": 0.5,
+  "mean_latency_ms": 17.840925998825696,
+  "cases": [
+    {
+      "claim_id": "CLM-SYN-001",
+      "decision": "covered",
+      "route": "automatic",
+      "expected_decision": "covered",
+      "expected_route": "automatic",
+      "decision_correct": true,
+      "route_correct": true,
+      "required_clauses_present": true,
+      "verification_passed": true,
+      "risk_score": 0,
+      "latency_ms": 19.275022998044733
+    },
+    {
+      "claim_id": "CLM-SYN-002",
+      "decision": "undetermined",
+      "route": "human_review",
+      "expected_decision": "undetermined",
+      "expected_route": "human_review",
+      "decision_correct": true,
+      "route_correct": true,
+      "required_clauses_present": true,
+      "verification_passed": true,
+      "risk_score": 0,
+      "latency_ms": 17.082041995308828
+    },
+    {
+      "claim_id": "CLM-SYN-003",
+      "decision": "undetermined",
+      "route": "fraud_review",
+      "expected_decision": "undetermined",
+      "expected_route": "fraud_review",
+      "decision_correct": true,
+      "route_correct": true,
+      "required_clauses_present": true,
+      "verification_passed": true,
+      "risk_score": 0.9,
+      "latency_ms": 15.33644200389972
+    },
+    {
+      "claim_id": "CLM-SYN-004",
+      "decision": "not_covered",
+      "route": "automatic",
+      "expected_decision": "not_covered",
+      "expected_route": "automatic",
+      "decision_correct": true,
+      "route_correct": true,
+      "required_clauses_present": true,
+      "verification_passed": true,
+      "risk_score": 0,
+      "latency_ms": 19.670196998049505
+    }
+  ]
+}

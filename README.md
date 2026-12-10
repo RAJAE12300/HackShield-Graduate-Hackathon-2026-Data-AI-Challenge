@@ -119,9 +119,12 @@ The following results were measured on the four official development cases:
 | Required contractual citations | 4/4 |
 | Verification passed | 4/4 |
 | Review routing rate | 50% |
-| Mean baseline analysis latency | 42.03 ms |
+| Mean baseline analysis latency (Windows) | 42.03 ms |
+| Final analysis latency (WSL) | **17.84 ms** |
 
-[Recorded baseline results](results/baseline_windows_2026-12-10.json)
+[Final WSL results](results/final_wsl_evaluation.json) · [Recorded baseline results](results/baseline_windows_2026-12-10.json)
+
+The final WSL run reproduced all four correct decisions, routes, required clauses and verification checks. Observed latency was 57.6% lower than the initial Windows run; different execution environments prevent attribution to code optimization alone.
 
 These are development-set measurements, not estimates of production accuracy. The latency is for the baseline claim engine without raster inference. Fraud indicators are explainable heuristic scores, not probabilities or confirmed fraud.
 
