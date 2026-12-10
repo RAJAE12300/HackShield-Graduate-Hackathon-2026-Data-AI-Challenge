@@ -18,3 +18,5 @@ runs/
 models/*.pt
 *.onnx
 .venv/
+
+*.pt
