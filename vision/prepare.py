@@ -15,7 +15,7 @@ def records(path):
     raw=raw.get("_via_img_metadata",raw) if isinstance(raw,dict) else raw
     if isinstance(raw,dict): raw=list(raw.values())
     if not isinstance(raw,list): raise ValueError("Unsupported VIA format")
-    return [r for r in raw if isinstance(r,dict) and "filename" in r]
+    return [{**r, "filename":r.get("filename",r.get("name"))} for r in raw if isinstance(r,dict) and (r.get("filename") or r.get("name"))]
 
 def regions(record):
     value=record.get("regions",[])
@@ -23,7 +23,7 @@ def regions(record):
 
 def label(region,key):
     attrs=region.get("region_attributes",{})
-    v=attrs.get(key)
+    v=attrs.get(key,region.get(key))
     if isinstance(v,dict):
         selected=[str(k) for k,x in v.items() if x is True or x==1 or x=="1"]
         if len(selected)==1: return selected[0]
@@ -45,7 +45,7 @@ def main():
     for rows in splits.values():
         for row in rows:
             for region in regions(row):
-                for k,v in region.get("region_attributes",{}).items():
+                for k,v in ({**region.get("region_attributes",{}), **({"class":region["class"]} if "class" in region else {})}).items():
                     keys[k]+=1
                     if k not in examples: examples[k]=v
     print(json.dumps({"records":{s:len(v) for s,v in splits.items()},"region_keys":dict(keys),"examples":examples},indent=2))
@@ -94,13 +94,16 @@ def main():
                 invalid=False
                 for reg in regs:
                     sh=reg.get("shape_attributes",{})
-                    xs,ys=sh.get("all_points_x",[]),sh.get("all_points_y",[])
+                    xs,ys=sh.get("all_points_x",reg.get("all_x",[])),sh.get("all_points_y",reg.get("all_y",[]))
                     c=label(reg,key)
                     if c not in classes or len(xs)!=len(ys) or len(xs)<3:
                         invalid=True;break
                     coords=[(float(x)/w,float(y)/h) for x,y in zip(xs,ys)]
-                    if any(not math.isfinite(x) or not math.isfinite(y) or not 0<=x<=1 or not 0<=y<=1 for x,y in coords):
+                    if any(not math.isfinite(x) or not math.isfinite(y) or not -2/w<=x<=1+2/w or not -2/h<=y<=1+2/h for x,y in coords):
                         invalid=True;break
+                    if any(not (0<=x<=1 and 0<=y<=1) for x,y in coords):
+                        stats["clipped_polygons"]+=1
+                    coords=[(max(0,min(1,x)),max(0,min(1,y))) for x,y in coords]
                     if len(set(coords))<3:
                         invalid=True;break
                     lines.append(str(classes[c])+" "+" ".join(f"{n:.6f}" for xy in coords for n in xy))
