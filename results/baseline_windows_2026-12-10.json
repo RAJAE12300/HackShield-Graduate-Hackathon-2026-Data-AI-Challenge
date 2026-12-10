@@ -1,0 +1,53 @@
+{
+  "source": "Team member's local terminal output, Windows, Python 3.11.18",
+  "evaluated_commit": "4c44558c1eba3651111814fc5474cdd9c2f95c44",
+  "dataset": "Four official development cases, not independent validation",
+  "tests": {
+    "passed": 4,
+    "failed": 0,
+    "duration_seconds": 0.53
+  },
+  "n": 4,
+  "decision_accuracy": 1,
+  "routing_accuracy": 1,
+  "review_rate": 0.5,
+  "required_clauses_present_rate": 1,
+  "verification_pass_rate": 1,
+  "mean_latency_ms": 42.03397499804851,
+  "cases": [
+    {
+      "id": "CLM-SYN-001",
+      "decision": "covered",
+      "route": "automatic",
+      "risk_score": 0,
+      "latency_ms": 39.168299990706146
+    },
+    {
+      "id": "CLM-SYN-002",
+      "decision": "undetermined",
+      "route": "human_review",
+      "risk_score": 0,
+      "latency_ms": 36.9248999923002
+    },
+    {
+      "id": "CLM-SYN-003",
+      "decision": "undetermined",
+      "route": "fraud_review",
+      "risk_score": 0.9,
+      "latency_ms": 49.455100001068786
+    },
+    {
+      "id": "CLM-SYN-004",
+      "decision": "not_covered",
+      "route": "automatic",
+      "risk_score": 0,
+      "latency_ms": 42.5876000081189
+    }
+  ],
+  "limitations": [
+    "Known development cases only",
+    "Risk score is not calibrated probability; missing evidence can imply unknown risk",
+    "No damage model inference included in latency",
+    "No independently labeled fraud test set"
+  ]
+}
