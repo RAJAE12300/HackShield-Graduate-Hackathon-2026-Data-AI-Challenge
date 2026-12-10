@@ -1,0 +1,30 @@
+{
+  "evaluation_split": "official validation subset used for model selection; not independent test",
+  "epochs_requested": 5,
+  "image_size": 640,
+  "batch": 4,
+  "weights": "yolo11n-seg.pt",
+  "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "training_images_used": 1498,
+  "validation_images": 300,
+  "validation_instances": 779,
+  "training_hours": 0.1,
+  "source": "Team member local WSL terminal output, 2026-12-10",
+  "metrics": {
+    "metrics/precision(B)": 0.3142987264528521,
+    "metrics/recall(B)": 0.2024638637589255,
+    "metrics/mAP50(B)": 0.19223964373854815,
+    "metrics/mAP50-95(B)": 0.09263626263503202,
+    "metrics/precision(M)": 0.2826582257150712,
+    "metrics/recall(M)": 0.16284390472534133,
+    "metrics/mAP50(M)": 0.14905223133035436,
+    "metrics/mAP50-95(M)": 0.06991960432531566,
+    "fitness": 0.16255586696034768
+  },
+  "limitations": [
+    "Two corrupted training images excluded by trainer",
+    "Validation subset used for model selection",
+    "Low recall; advisory only",
+    "Model weights not uploaded"
+  ]
+}
