@@ -168,6 +168,12 @@ For illustration, saving ten minutes on each of 10,000 claims releases approxima
 | Responsible operational AI | Validate outcomes with claims specialists and introduce feedback loops |
 | Secure scale | Authentication, role-based access, encryption, monitoring and retention governance |
 
+## Submission documents
+
+[Final technical and business report](Dream_team_VeriClaim_Sentinel_Submission.pdf) · [Example claim decision](results/example-decision.json) · [Quickstart](docs/QUICKSTART.md) · [Vision reproduction guide](docs/VISION.md)
+
+The example decision illustrates the observed CLM-SYN-001 output; regenerate it using the API or the application JSON export. Confidence is null because no calibrated decision probability is available.
+
 ## Quick start
 
 Python 3.11 recommended for the core application. The vision model was trained in WSL with Python 3.9, PyTorch 2.5.1+cu121 and Ultralytics 8.4.233.

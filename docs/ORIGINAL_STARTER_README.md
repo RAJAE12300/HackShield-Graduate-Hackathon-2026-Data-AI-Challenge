@@ -1,3 +1,5 @@
+> Historical organizer starter document. The later email supersedes central-repository write-access instructions; see [current collaboration guidance](../COLLABORATION.md).
+
 # VeriClaim Hackathon
 
 VeriClaim est un prototype de tri et d'arbitrage de sinistres d'assurance. Le systeme recoit un dossier de sinistre automobile et produit une decision traceable, un score de risque de fraude et un projet de lettre.

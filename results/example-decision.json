@@ -1,0 +1,26 @@
+{
+  "claim_id": "CLM-SYN-001",
+  "decision": "covered",
+  "route": "automatic",
+  "fraud_score": 0,
+  "fraud_signals": [],
+  "eligible_amount_eur": 1550,
+  "citations": [
+    "ev-incident-type",
+    "ev-policy",
+    "ev-incident-date",
+    "ev-description",
+    "ev-declared-amount",
+    "ev-repair-amount-1",
+    "ev-repair-date-1",
+    "ev-clause-c-01",
+    "ev-clause-c-05"
+  ],
+  "clauses": [
+    "C-01",
+    "C-05"
+  ],
+  "confidence": null,
+  "needs_human_review": false,
+  "explanation": "Documented collision within policy dates; deductible applied."
+}

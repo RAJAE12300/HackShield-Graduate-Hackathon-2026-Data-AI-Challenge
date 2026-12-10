@@ -1,3 +1,5 @@
+> Historical planning document; for the delivered implementation and measured results see the [final README](../README.md).
+
 # VeriClaim Sentinel — Dream team
 
 ## Phase 0 design record

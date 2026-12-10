@@ -20,3 +20,9 @@ models/*.pt
 .venv/
 
 *.pt
+
+# Local generated outputs (recorded benchmarks are tracked separately)
+results/development.json
+results/vision_validation.json
+*.sqlite
+*.sqlite3
