@@ -41,3 +41,6 @@ No metered external inference calls; local compute, electricity and hardware cos
 5. Explain verifier, measured results, limitations and optional segmentation.
 
 Organizer instructions: [BRIEF](BRIEF.md), [SUBMISSION](SUBMISSION.md), [RESULTS_EXPECTATIONS](RESULTS_EXPECTATIONS.md), [EVALUATION](EVALUATION.md).
+
+## Updated prototype workspace
+Custom synthetic claim upload, local SQLite audit history, clickable graph, JSON export and hypothetical reconciliation of contradictions. These new features require final runtime verification. Optional photo overlay uses local vision detections. Perceptual hash is recorded as advisory evidence, not proof of manipulation. Improved 5+20 epoch vision metrics: box mAP50 28.63%, mask mAP50 25.07%, mask recall 27.30%; see results/vision_improved_2026-12-10.json. Same validation subset, not independent testing.

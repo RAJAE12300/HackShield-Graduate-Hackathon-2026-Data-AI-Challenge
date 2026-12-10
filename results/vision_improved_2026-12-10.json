@@ -1,0 +1,23 @@
+{
+  "evaluation_split": "official validation subset used for model selection; not independent test",
+  "epochs_requested": 20,
+  "prior_epochs": 5,
+  "batch": 8,
+  "image_size": 640,
+  "validation_images": 300,
+  "validation_instances": 779,
+  "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "source": "Team member local WSL output",
+  "metrics": {
+    "metrics/precision(B)": 0.38228300524474923,
+    "metrics/recall(B)": 0.2950115484433872,
+    "metrics/mAP50(B)": 0.28632891104745906,
+    "metrics/mAP50-95(B)": 0.16268262916120502,
+    "metrics/precision(M)": 0.3438649855114126,
+    "metrics/recall(M)": 0.2730382087071247,
+    "metrics/mAP50(M)": 0.2507022159408591,
+    "metrics/mAP50-95(M)": 0.12763107577697586,
+    "fitness": 0.29031370493818087
+  },
+  "inference_ms": 8.1
+}

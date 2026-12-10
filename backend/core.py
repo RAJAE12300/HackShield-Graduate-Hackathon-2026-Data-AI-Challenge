@@ -54,13 +54,14 @@ def extract(claim, policies, base=DATA, allowed_root=ROOT/"data"):
     add("incident-date","form","claim.json#/incident/date",incident.get("date"))
     add("description","form","claim.json#/incident/description",description)
     add("declared-amount","form","claim.json#/estimated_amount_eur",declared)
-    pid = claim.get("policy_id") or (claim.get("policy") or {}).get("policy_id")
+    embedded=claim.get("policy")
+    pid = claim.get("policy_id") or (embedded.get("policy_id") if isinstance(embedded,dict) else None)
     policy = next((p for p in policies if p.get("policy_id")==pid),None)
     add("policy","contract","policies.json#"+str(pid),policy)
     contract = (DATA/"contracts/auto-policy-synthetic.md").read_text(encoding="utf-8")
     for m in re.finditer(r"^## Clause (C-\d+) - ([^\n]+)\n\n(.*?)(?=\n## |\Z)",contract,re.M|re.S):
         add("clause-"+m[1].lower(),"contract","auto-policy-synthetic.md#"+m[1],m[3].strip())
-    if not claim.get("claim_id") or not when or not description or not typ or declared is None:
+    if not claim.get("claim_id") or not when or not isinstance(description,str) or not description.strip() or typ not in ("collision","mechanical_failure") or declared is None:
         flag("invalid_form","Required form fields missing or invalid",["ev-incident-date","ev-incident-type","ev-description","ev-declared-amount"])
     if not policy:
         flag("missing_policy","Policy not found",["ev-policy"])
@@ -99,6 +100,12 @@ def extract(claim, policies, base=DATA, allowed_root=ROOT/"data"):
                     with Image.open(BytesIO(raw)) as im:
                         if im.width*im.height>25_000_000: raise ValueError("image too large")
                         im.verify()
+                    with Image.open(BytesIO(raw)) as im:
+                        gray=im.convert("L").resize((9,8))
+                        px=list(gray.getdata())
+                        dh=sum(int(px[y*9+x]>px[y*9+x+1])<<(y*8+x) for y in range(8) for x in range(8))
+                        add("perceptual-hash-"+key,"image",name,format(dh,"016x"))
+                        add("image-dimensions-"+key,"image",name,{"width":im.width,"height":im.height})
                 if ext==".svg":
                     add("image-status-"+key,"image",name,"Synthetic SVG; raster model not applicable")
                 else:
