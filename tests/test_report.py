@@ -10,6 +10,6 @@ def test_claim_report():
     with pymupdf.open(stream=pdf,filetype="pdf") as doc:
         text=" ".join(p.get_text() for p in doc)
         assert "CLM-SYN-001" in text
-        assert "1550" in text
+        assert "1,550.00" in text
         assert "ev-clause-c-05" in text
         assert "PASSED" in text
