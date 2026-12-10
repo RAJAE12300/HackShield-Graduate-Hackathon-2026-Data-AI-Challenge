@@ -58,7 +58,7 @@ def extract(claim, policies, base=DATA, allowed_root=ROOT/"data"):
     policy = next((p for p in policies if p.get("policy_id")==pid),None)
     add("policy","contract","policies.json#"+str(pid),policy)
     contract = (DATA/"contracts/auto-policy-synthetic.md").read_text(encoding="utf-8")
-    for m in re.finditer(r"^## Clause (C-\d+) - (.+)\n\n(.*?)(?=\n## |\Z)",contract,re.M|re.S):
+    for m in re.finditer(r"^## Clause (C-\d+) - ([^\n]+)\n\n(.*?)(?=\n## |\Z)",contract,re.M|re.S):
         add("clause-"+m[1].lower(),"contract","auto-policy-synthetic.md#"+m[1],m[3].strip())
     if not claim.get("claim_id") or not when or not description or not typ or declared is None:
         flag("invalid_form","Required form fields missing or invalid",["ev-incident-date","ev-incident-type","ev-description","ev-declared-amount"])
