@@ -1,7 +1,8 @@
 from fastapi import FastAPI, HTTPException, Request
 from starlette.concurrency import run_in_threadpool
 import json
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
+from backend.report import remember,lookup,build_pdf
 from pathlib import Path
 from backend.core import load,run
 from backend.intelligence import enrich
@@ -27,7 +28,7 @@ def cases():
 def analyze(claim_id:str):
     claim=next((c for c in load("claims.json") if c["claim_id"]==claim_id),None)
     if claim is None: raise HTTPException(404,"Unknown synthetic case")
-    return audit(enrich(run(claim,load("policies.json"))))
+    return remember(audit(enrich(run(claim,load("policies.json")))))
 
 @app.post("/api/cases/{claim_id}/simulate")
 def what_if(claim_id:str):
@@ -47,7 +48,7 @@ async def upload(request:Request):
         if len(raw)>35_000_000:raise HTTPException(413,"Payload too large")
     try:
         payload=json.loads(raw)
-        return await run_in_threadpool(lambda:audit(analyze_upload(payload)))
+        return await run_in_threadpool(lambda:remember(audit(analyze_upload(payload))))
     except (ValueError,TypeError,AttributeError) as exc:
         raise HTTPException(400,"Invalid synthetic claim or attachment") from exc
 
@@ -72,3 +73,9 @@ async def vision_analyze(request:Request):
         return await run_in_threadpool(analyze_photo,bytes(raw))
     except (ValueError,OSError) as exc:
         raise HTTPException(400,"Invalid or unsupported raster image") from exc
+
+@app.get("/api/reports/{report_id}.pdf")
+def justification_report(report_id:str):
+    snapshot=lookup(report_id)
+    if snapshot is None:raise HTTPException(404,"Analysis expired; analyze the claim again")
+    return Response(build_pdf(snapshot),media_type="application/pdf",headers={"Content-Disposition":"attachment; filename=VeriClaim-justification.pdf","Cache-Control":"no-store"})

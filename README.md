@@ -47,3 +47,6 @@ Custom synthetic claim upload, local SQLite audit history, clickable graph, JSON
 
 ### Standalone photo laboratory
 Use the Vision laboratory at the top of the dashboard to upload a JPG/PNG and see live local model predictions, masks, bounding boxes and fingerprints. No claim required. Model weights must be placed locally in models/damage.pt. Photo analysis is advisory and does not authorize payment.
+
+### Downloadable claim justification
+After analyzing an official or custom claim, click **Download justification report (PDF)** in Decision overview. The report is built from the server-owned analysis snapshot, not browser-edited decision fields. It includes coverage, payment reasoning, fraud findings, policy citations, evidence sources, image observations and limitations. Snapshots are held in memory (last 32 analyses); reanalyze after a server restart. No extra dependencies beyond PyMuPDF.
