@@ -1,0 +1,45 @@
+{
+  "source": "Team member supplied local pytest terminal output",
+  "tested_commit": "07b942bc9e634552c7f2e432ca3d31704da901e6",
+  "environment": "WSL, Python 3.9.25, pytest 8.4.2",
+  "command": "python -m pytest tests/ -v",
+  "passed": 8,
+  "failed": 0,
+  "warnings": 5,
+  "duration_seconds": 1.05,
+  "tests": [
+    {
+      "name": "tests/test_core.py::test_official_cases",
+      "status": "passed"
+    },
+    {
+      "name": "tests/test_core.py::test_missing_document",
+      "status": "passed"
+    },
+    {
+      "name": "tests/test_core.py::test_citation_attack",
+      "status": "passed"
+    },
+    {
+      "name": "tests/test_core.py::test_wrong_amount",
+      "status": "passed"
+    },
+    {
+      "name": "tests/test_photo.py::test_photo_adapter",
+      "status": "passed"
+    },
+    {
+      "name": "tests/test_report.py::test_claim_report",
+      "status": "passed"
+    },
+    {
+      "name": "tests/test_simulation.py::test_simulation_preserves_original",
+      "status": "passed"
+    },
+    {
+      "name": "tests/test_simulation.py::test_missing_estimate_not_invented",
+      "status": "passed"
+    }
+  ],
+  "warning_type": "SWIG library DeprecationWarning"
+}

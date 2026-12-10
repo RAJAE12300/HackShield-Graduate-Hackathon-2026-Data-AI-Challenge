@@ -214,3 +214,9 @@ Organizer references: [Brief](BRIEF.md) · [Evaluation](EVALUATION.md) · [Submi
 **Khadija Nachid Idrissi** · [GitHub](https://github.com/Khadija123-git)
 
 **VeriClaim Sentinel — Intelligent claims. Transparent decisions. Stronger trust.**
+
+## Final regression verification
+
+**8/8 automated tests passed in 1.05 seconds** in the final WSL regression run. Tests cover official claim cases, missing documents, fabricated citations, incorrect compensation, the photo adapter, PDF generation and counterfactual evidence preservation. Five dependency deprecation warnings were reported; no test failed.
+
+[Recorded regression test results](results/final_regression_tests.json)
