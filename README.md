@@ -44,3 +44,6 @@ Organizer instructions: [BRIEF](BRIEF.md), [SUBMISSION](SUBMISSION.md), [RESULTS
 
 ## Updated prototype workspace
 Custom synthetic claim upload, local SQLite audit history, clickable graph, JSON export and hypothetical reconciliation of contradictions. These new features require final runtime verification. Optional photo overlay uses local vision detections. Perceptual hash is recorded as advisory evidence, not proof of manipulation. Improved 5+20 epoch vision metrics: box mAP50 28.63%, mask mAP50 25.07%, mask recall 27.30%; see results/vision_improved_2026-12-10.json. Same validation subset, not independent testing.
+
+### Standalone photo laboratory
+Use the Vision laboratory at the top of the dashboard to upload a JPG/PNG and see live local model predictions, masks, bounding boxes and fingerprints. No claim required. Model weights must be placed locally in models/damage.pt. Photo analysis is advisory and does not authorize payment.

@@ -54,3 +54,21 @@ async def upload(request:Request):
 @app.get("/api/history")
 def audit_history():
     return history()
+
+@app.get("/api/vision/status")
+def vision_status():
+    from importlib.util import find_spec
+    return {"weights_present":(ROOT/"models/damage.pt").is_file(),"runtime_present":find_spec("ultralytics") is not None,
+            "architecture":"YOLO11n-seg","classes":7,"advisory":True}
+
+@app.post("/api/vision/analyze")
+async def vision_analyze(request:Request):
+    from backend.photo import analyze_photo
+    raw=bytearray()
+    async for chunk in request.stream():
+        raw.extend(chunk)
+        if len(raw)>5_000_000:raise HTTPException(413,"Image too large")
+    try:
+        return await run_in_threadpool(analyze_photo,bytes(raw))
+    except (ValueError,OSError) as exc:
+        raise HTTPException(400,"Invalid or unsupported raster image") from exc
