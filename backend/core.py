@@ -99,7 +99,16 @@ def extract(claim, policies, base=DATA, allowed_root=ROOT/"data"):
                     with Image.open(BytesIO(raw)) as im:
                         if im.width*im.height>25_000_000: raise ValueError("image too large")
                         im.verify()
-                add("image-status-"+key,"image",name,"Integrity checked; damage model unavailable")
+                if ext==".svg":
+                    add("image-status-"+key,"image",name,"Synthetic SVG; raster model not applicable")
+                else:
+                    from vision.inference import predict_damage
+                    visual=predict_damage(path)
+                    add("image-status-"+key,"image",name,visual["status"])
+                    for n,detection in enumerate(visual["detections"]):
+                        eid=add("damage-"+key+"-"+str(n),"image",name,detection)
+                        store["evidences"][-1]["confidence"]=detection["confidence"]
+                    # Vision observations are advisory until validated for coverage use.
                 continue
             if ext==".txt":
                 text=raw.decode("utf-8")

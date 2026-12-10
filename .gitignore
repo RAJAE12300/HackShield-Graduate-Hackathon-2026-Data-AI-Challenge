@@ -11,3 +11,10 @@ participants-github.csv
 invite-results-*.csv
 HackShield-2026-Data-AI-participants.xlsx
 participants-email-list*.txt
+data/vehide/*
+!data/vehide/README.md
+data/yolo/
+runs/
+models/*.pt
+*.onnx
+.venv/
